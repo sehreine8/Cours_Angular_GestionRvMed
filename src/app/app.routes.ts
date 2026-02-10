@@ -1,26 +1,67 @@
 import { Routes } from '@angular/router';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { DemandeRvComponent } from './features/demande-rv/demande-rv.component';
+import { DashboardComponent } from './features/private/dashboard/dashboard.component';
+import { DemandeRvComponent } from './features/private/demande-rv/demande-rv.component';
 import { FormDemandeComponent } from './features/private/form-demande/form-demande.component';
-import { RvComponent } from './features/rv/rv.component';
+import { RvComponent } from './features/private/rv/rv.component';
+import { PatientComponent } from './features/public/patient/patient.component';
+import { LoginComponent } from './features/public/login/login.component';
+import { PublicComponent } from './features/public/public.component';
+import { PrivateComponent } from './features/private/private.component';
+import { ListDemandeComponent } from './features/private/demande-rv/list-demande/list-demande.component';
 
 
 export const routes: Routes = [
     {
+    path:"private",
+    component: PrivateComponent,
+    children:[
+        {
+        path:"",
+        redirectTo: "dash",
+        pathMatch:"full"
+        },
+        {
         path:"dash",
         component:DashboardComponent
+        },
+        {
+            path:"create-demande",
+            component:FormDemandeComponent
+        },
+        {
+            path:"demande-rv",
+            component: ListDemandeComponent
+        },
+        {
+            path:"rv",
+            component:RvComponent
+        },
+        ]
     },
-    {
-        path:"form-demande",
-        component:FormDemandeComponent
+    //PUBLIC
+    { 
+        path:"public",
+        component: PublicComponent,
+        children:[
+        {
+        path:"",
+        redirectTo: "login",
+        pathMatch:"full"
+        },
+        {
+        path:"login",
+        component:LoginComponent
+        },
+        {
+        path:"create-patient",
+        component:PatientComponent
+        },
+    ]
     },
-    {
-        path:"demande-rv",
-        component:DemandeRvComponent
-    },
-    {
-        path:"rv",
-        component:RvComponent
-    },
+    
+    { path:'', redirectTo:'/public', pathMatch:'full'},
+    { path:'**', redirectTo:'/public/login'},
+
+
     
 ];
