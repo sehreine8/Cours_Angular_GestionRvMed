@@ -1,0 +1,85 @@
+
+<div class="container-fluid py-4 px-4">
+
+    <div class="workspace">
+
+        <!-- Header -->
+        <div class="mb-4">
+            <h2 class="fw-semibold mb-1">
+                <i class="bi bi-calendar-plus me-2 text-primary"></i>
+                Demander un rendez-vous
+            </h2>
+            <p class="text-muted mb-0">
+                Remplissez le formulaire ci-dessous pour demander un rendez-vous médical
+            </p>
+        </div>
+
+        <hr class="soft-divider">
+
+        <!-- FORM -->
+        <form class="row g-4">
+
+            <!-- Patient -->
+            <div class="col-md-6">
+                <label class="form-label">Patient</label>
+                <select class="form-select">
+                    <option selected disabled>— Sélectionnez un patient —</option>
+                    <option>Jean Dupont</option>
+                    <option>Marie Martin</option>
+                </select>
+            </div>
+
+            <!-- Spécialité -->
+            <div class="col-md-6">
+                <label class="form-label">Spécialité</label>
+                <select class="form-select">
+                    <option selected disabled>— Sélectionnez une spécialité —</option>
+                    <option>Cardiologie</option>
+                    <option>Dermatologie</option>
+                </select>
+            </div>
+
+            <!-- Date -->
+            <div class="col-md-6">
+                <label class="form-label">Date du rendez-vous</label>
+                <input type="date" class="form-control">
+            </div>
+
+            <!-- Heure -->
+            <div class="col-md-6">
+                <label class="form-label">Heure du rendez-vous</label>
+                <input type="time" class="form-control">
+            </div>
+
+            <!-- Motif -->
+            <div class="col-12">
+                <label class="form-label">Motif de la consultation</label>
+                <textarea
+                    class="form-control"
+                    rows="4"
+                    placeholder="Décrivez brièvement le motif de votre consultation..."
+                ></textarea>
+            </div>
+
+            <!-- Info -->
+            <div class="col-12">
+                <div class="info-box">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Votre demande sera enregistrée avec le statut
+                    <strong>« En attente »</strong> et examinée par le médecin.
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="col-12 d-flex justify-content-end gap-3 mt-3">
+                <button type="button" class="btn btn-outline-secondary px-4">
+                    Annuler
+                </button>
+                <button type="submit" class="btn btn-primary px-4">
+                    Soumettre la demande
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

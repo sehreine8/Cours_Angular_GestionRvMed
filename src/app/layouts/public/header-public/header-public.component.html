@@ -1,0 +1,32 @@
+<p>header-public works!</p>
+
+
+<nav class="navbar navbar-expand-lg navbar-light app-navbar px-4">
+    <a class="navbar-brand fw-semibold d-flex align-items-center" href="#">
+        <i class="bi bi-heart-pulse me-2 text-primary"></i>
+        Gestion RV Médicaux
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-3">
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/dash" style="cursor:pointer; color:red;">Tableau de bord</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/create-patient">Créer Compte</a>
+            </li>
+            
+        </ul>
+
+        <div class="dropdown">
+            <button routerLink="/login" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-1"></i> Se connecter
+            </button>
+            
+        </div>
+    </div>
+</nav>

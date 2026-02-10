@@ -1,0 +1,127 @@
+<div class="container-fluid py-4 px-4">
+
+    <div class="workspace">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-semibold mb-1">
+                    <i class="bi bi-list-check me-2 text-primary"></i>
+                    Mes demandes de rendez-vous
+                </h2>
+                <p class="text-muted mb-0">
+                    Consultez vos demandes de rendez-vous
+                </p>
+            </div>
+
+            <button class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i>
+                Nouvelle demande
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar mb-4">
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Filtrer par statut</label>
+                    <select class="form-select">
+                        <option>Tous les statuts</option>
+                        <option>En attente</option>
+                        <option>Acceptée</option>
+                        <option>Refusée</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Filtrer par spécialité</label>
+                    <select class="form-select">
+                        <option>Toutes les spécialités</option>
+                        <option>Cardiologie</option>
+                        <option>Dermatologie</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Spécialité</th>
+                        <th>Date demandée</th>
+                        <th>Heure</th>
+                        <th>Statut</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Cardiologie</td>
+                        <td>25/01/2026</td>
+                        <td>14:30</td>
+                        <td>
+                            <span class="status-badge waiting">En attente</span>
+                        </td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye me-1"></i>Voir
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Médecin généraliste</td>
+                        <td>22/01/2026</td>
+                        <td>10:00</td>
+                        <td>
+                            <span class="status-badge success">Acceptée</span>
+                        </td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye me-1"></i>Voir
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Dermatologie</td>
+                        <td>28/01/2026</td>
+                        <td>16:00</td>
+                        <td>
+                            <span class="status-badge waiting">En attente</span>
+                        </td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye me-1"></i>Voir
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Oculiste</td>
+                        <td>20/01/2026</td>
+                        <td>09:30</td>
+                        <td>
+                            <span class="status-badge danger">Refusée</span>
+                        </td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye me-1"></i>Voir
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>

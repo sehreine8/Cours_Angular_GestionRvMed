@@ -1,0 +1,98 @@
+/* Base */
+.app-bg {
+    background-color: #E5E9F0; /* gris bleuté */
+    font-family: Inter, system-ui, sans-serif;
+}
+
+/* Navbar */
+.app-navbar {
+    background-color: #0F172A; /* bleu très foncé */
+    border-bottom: none;
+}
+
+.app-navbar .nav-link,
+.app-navbar .navbar-brand {
+    color: #E5E7EB !important;
+}
+
+.app-navbar .nav-link.active {
+    color: #38BDF8 !important;
+    font-weight: 500;
+}
+
+
+/* Metric cards */
+.metric-card {
+    background: linear-gradient(
+        180deg,
+        #FFFFFF 0%,
+        #F8FAFC 100%
+    );
+    border-radius: 16px;
+    padding: 22px;
+    border-top: 4px solid transparent;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+.metric-title {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.metric-sub {
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+/* Card */
+.metric-card,
+.app-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow:
+        0 4px 6px rgba(0,0,0,.04),
+        0 18px 40px rgba(15,23,42,.12);
+}
+
+
+/* Date badge */
+.date-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    background: #2563EB;
+    color: white;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.date-badge .day {
+    font-size: 22px;
+    font-weight: 600;
+    display: block;
+}
+
+.date-badge .month {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+.workspace {
+    background: #F8FAFC;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+
+/* Borders */
+.border-top-primary { border-top-color: #2563EB; }
+.border-top-success { border-top-color: #16A34A; }
+.border-top-info    { border-top-color: #0EA5E9; }
+.border-top-danger  { border-top-color: #DC2626; }

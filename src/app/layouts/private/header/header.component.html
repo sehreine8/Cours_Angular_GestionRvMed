@@ -1,0 +1,40 @@
+
+
+<nav class="navbar navbar-expand-lg navbar-light app-navbar px-4">
+    <a class="navbar-brand fw-semibold d-flex align-items-center" href="#">
+        <i class="bi bi-heart-pulse me-2 text-primary"></i>
+        Gestion RV Médicaux
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-3">
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/dash" style="cursor:pointer; color:red;">Tableau de bord</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/form-demande">Demander RV</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/demande-rv">Mes demandes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/rv">Mes RV</a>
+            </li>
+        </ul>
+
+        <div class="dropdown">
+            <button class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-1"></i> Patient
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Profil</a></li>
+                <li><a class="dropdown-item" href="#">Déconnexion</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
