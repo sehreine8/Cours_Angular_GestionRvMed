@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { DashboardComponent } from './features/private/dashboard/dashboard.component';
 import { DemandeRvComponent } from './features/private/demande-rv/demande-rv.component';
 import { FormDemandeComponent } from './features/private/form-demande/form-demande.component';
-import { RvComponent } from './features/private/rv/rv.component';
+import { RvComponent } from './features/private/demande-rv/rv/rv.component';
 import { PatientComponent } from './features/public/patient/patient.component';
 import { LoginComponent } from './features/public/login/login.component';
 import { PublicComponent } from './features/public/public.component';

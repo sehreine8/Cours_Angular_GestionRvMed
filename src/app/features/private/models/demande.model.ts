@@ -1,16 +1,11 @@
-export enum SpecialiteModel {
-    CARDIOLOGIE = 'CARDIOLOGIE',
-    DERMATOLOGIE = 'DERMATOLOGIE',
-    PEDIATRIE = 'PEDIATRIE',
-    ORTHOPEDIE = 'ORTHOPEDIE',
-    GYNECOLOGIE = 'GYNECOLOGIE'
-}
 
-export enum StatutDemandeModel {
-    EN_ATTENTE = 'EN_ATTENTE',
-    ACCEPTEE = 'ACCEPTEE',
-    REFUSEE = 'REFUSEE'
-}
+
+export type SpecialiteModel=
+'Cardiologie' | 'Dermatologie' | 'Orthopédie' | 'Pédiatrie' | 'Psychiatrie';
+
+export type StatutDemandeModel=
+'En attente' | 'Acceptée' | 'Refusée';
+
 
 export interface DemandeListRVModel{
     id: number;
@@ -19,3 +14,20 @@ export interface DemandeListRVModel{
     heure: string;
     specialite: SpecialiteModel;
 }
+
+export interface DemandeRVFilterModel{
+    specialite?: SpecialiteModel|'';
+    statut?: StatutDemandeModel;
+    page?: number;
+    size?: number;
+}
+
+export interface DemandeListReponse{
+    data: DemandeListRVModel[];
+    totalPages: number;
+    currentPage: number;
+    totalItems: number;
+    pages: number[];
+    size: number;
+}
+

@@ -177,3 +177,32 @@
     font-weight: 500;
 }
 
+.custom-pagination .page-link {
+  border: none;
+  border-radius: 10px;
+  margin: 0 4px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: #64748B;
+  transition: all 0.2s ease;
+}
+
+.custom-pagination .page-link:hover {
+  background: #E0ECFF;
+  color: #2563EB;
+}
+
+.custom-pagination .page-item.active .page-link {
+  background: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.custom-pagination .page-item.disabled .page-link {
+  background: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
