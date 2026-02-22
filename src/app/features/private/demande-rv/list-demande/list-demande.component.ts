@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { DemandeListRVModel, StatutDemandeModel,SpecialiteModel, DemandeRVFilterModel, DemandeListReponse } from '../../models/demande.model';
 import { MOCK_DEMANDES } from '../../../../mocks/demande.mock';
@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './list-demande.component.html',
   styleUrl: './list-demande.component.css'
 })
-export class ListDemandeComponent implements OnInit {
+export class ListDemandeComponent implements OnInit, OnDestroy {
     title: string ='Mes demandes de rendez-vous';
     demandesResponse?:DemandeListReponse;
     filter:DemandeRVFilterModel={
@@ -24,6 +24,9 @@ export class ListDemandeComponent implements OnInit {
     constructor(private demandeService: DemandeService){
       
     }
+  ngOnDestroy(): void {
+    alert('ListDemandeComponent détruit');
+  }
 
     private loadDemandes(): void {
       this.demandesResponse = this.demandeService.getDemandesRV(this.filter);
@@ -33,12 +36,21 @@ export class ListDemandeComponent implements OnInit {
       this.loadDemandes();
     }
 
-    onFilterStatusChange(): void {
-      this.loadDemandes();
-    }
-
-    onFilterSpecialiteChange(): void {
+    onFilterStatusAndSpecialiteChange(): void {
       this.loadDemandes();
     }
     
+    onPageChange(page: number): void {
+      this.filter.page = page;
+      this.loadDemandes();
+    }
+
+    get desactivePredecent(): boolean {
+      return this.demandesResponse != undefined && this.demandesResponse.currentPage > 1;
+    }
+
+    get desactiveSuivant(): boolean {
+      return this.demandesResponse != undefined && this.demandesResponse.currentPage < this.demandesResponse.totalPages;
+    }
+
 }

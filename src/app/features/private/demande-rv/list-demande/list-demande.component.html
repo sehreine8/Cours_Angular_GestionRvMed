@@ -26,7 +26,7 @@
 
                 <div class="col-md-4">
                     <label class="form-label">Filtrer par statut</label>
-                    <select class="form-select" [(ngModel)]="filter.statut" (change)="onFilterStatusChange()">
+                    <select class="form-select" [(ngModel)]="filter.statut" (change)="onFilterStatusAndSpecialiteChange()">
                         <option value="">Tous les statuts</option>
                         <option value="En attente">En attente</option>
                         <option value="Acceptée">Acceptée</option>
@@ -36,7 +36,7 @@
 
                 <div class="col-md-4">
                     <label class="form-label">Filtrer par spécialité</label>
-                    <select class="form-select" [(ngModel)]="filter.specialite" (change)="onFilterSpecialiteChange()">
+                    <select class="form-select" [(ngModel)]="filter.specialite" (change)="onFilterStatusAndSpecialiteChange()">
                         <option value="">Toutes les spécialités</option>
                         <option value="Cardiologie">Cardiologie</option>
                         <option value="Dermatologie">Dermatologie</option>
@@ -48,7 +48,7 @@
         </div>
 
         <!-- Table -->
-        @if(demandesResponse!=undefined && demandesResponse.data.length > 0) {
+        @if(demandesResponse!=undefined && demandesResponse.data!=undefined && demandesResponse.data.length > 0) {
             <div class="table-wrapper">
             
                 <table class="table align-middle mb-0">
@@ -102,25 +102,23 @@
 
                 <ul class="pagination custom-pagination mb-0">
 
-                    <li class="page-item disabled">
-                        <button class="page-link">
+                    <li class="page-item" [class.disabled]="desactivePredecent">
+                        <a class="page-link" (click)="onPageChange(demandesResponse.currentPage - 1)">
                             Précédent
-                        </button>
+                        </a>
                     </li>
                     @for (indexPage of demandesResponse.pages; track indexPage) {
                         <li class="page-item" [class.active]="indexPage == demandesResponse.currentPage">
-                            <button class="page-link">
+                            <a class="page-link" (click)="onPageChange(indexPage)">
                                 {{ indexPage }}
-                            </button>
+                            </a>
                         </li>
                     }
                         
-                
-
-                    <li class="page-item">
-                        <button class="page-link">
+                    <li class="page-item" [class.disabled]="desactiveSuivant">
+                        <a class="page-link" (click)="onPageChange(demandesResponse.currentPage + 1)">
                             Suivant
-                        </button>
+                        </a>
                     </li>
 
                 </ul>
