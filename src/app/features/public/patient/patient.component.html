@@ -14,9 +14,15 @@
         </div>
 
         <hr class="soft-divider">
+        
+        @if(messageSucces){
+            <div class="alert alert-success">
+                {{ messageSucces }}
 
+            </div>
+        }
         <!-- FORM -->
-        <form class="row g-4">
+        <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="row g-4">
 
             <!-- Numéro patient -->
             <div class="col-md-6">
@@ -24,9 +30,27 @@
                 <input
                     type="text"
                     class="form-control"
-                    value="PAT-001"
-                    readonly
-                >
+                    placeholder="PAT-001"
+                    formControlName="numero"
+                    [ngClass]="{
+                        'is-invalid':isFieldInvalid('numero'),
+                        'is-valid':isFieldInvalid('numero')
+                    }"
+
+                    >
+                    @if(isFieldInvalid('numero')){
+                        @if(f['numero'].errors?.['required']){
+                            <div class="text-danger small mt-1">
+                                Le numéro patient est requis.
+                            </div>
+                        }
+                        @if(f['numero'].errors?.['minlength']){
+                            <div class="text-danger small mt-1">
+                                Le numéro patient doit comporter au moins 5 caractères.
+                            </div>
+                        }
+                    }
+                
             </div>
 
             <!-- Nom -->
@@ -36,7 +60,21 @@
                     type="text"
                     class="form-control"
                     placeholder="Nom du patient"
-                >
+                    formControlName="nom"
+                    [ngClass]="{
+                        'is-invalid':isFieldInvalid('nom'),
+                        'is-valid':!isFieldInvalid('nom')
+                    }"
+                    >
+                    @if(isFieldInvalid('nom')){
+                        @if(f['nom'].errors?.['required']){
+                            <div class="text-danger small mt-1">
+                                Le nom est requis.
+                            </div>
+                        }
+                        
+                    }
+                
             </div>
 
             <!-- Prénom -->
@@ -46,7 +84,21 @@
                     type="text"
                     class="form-control"
                     placeholder="Prénom du patient"
-                >
+                    formControlName="prenom"
+                    [ngClass]="{
+                        'is-invalid':isFieldInvalid('prenom'),
+                        'is-valid':!isFieldInvalid('prenom')
+                    }"
+                    >
+                    @if(isFieldInvalid('prenom')){
+                        @if(f['prenom'].errors?.['required']){
+                            <div class="text-danger small mt-1">
+                                Le prénom est requis.
+                            </div>
+                        }
+                        
+                    }
+                
             </div>
 
             <!-- Téléphone -->
@@ -56,7 +108,21 @@
                     type="tel"
                     class="form-control"
                     placeholder="+221 77 123 45 67"
-                >
+                    formControlName="telephone"
+                    [ngClass]="{
+                        'is-invalid':isFieldInvalid('telephone'),
+                        'is-valid':!isFieldInvalid('telephone')
+                    }"
+                    >
+                    @if(isFieldInvalid('telephone')){
+                        @if(f['telephone'].errors?.['required']){
+                            <div class="text-danger small mt-1">
+                                Le numéro de téléphone est requis.
+                            </div>
+                        }
+                        
+                    }
+                
             </div>
 
             <!-- Adresse -->
@@ -66,7 +132,21 @@
                     type="text"
                     class="form-control"
                     placeholder="Rue, Code postal, Ville"
-                >
+                    formControlName="adresse"
+                    [ngClass]="{
+                        'is-invalid':isFieldInvalid('adresse'),
+                        'is-valid':!isFieldInvalid('adresse')
+                    }"
+                    >
+                    @if(isFieldInvalid('adresse')){
+                        @if(f['adresse'].errors?.['required']){
+                            <div class="text-danger small mt-1">
+                                L'adresse est requise.
+                            </div>
+                        }
+                        
+                    }
+                
             </div>
 
             <!-- Antécédents -->
@@ -75,16 +155,17 @@
                 <textarea
                     class="form-control"
                     rows="4"
-                    placeholder="Décrivez les antécédents médicaux, allergies, maladies chroniques..."
+                    placeholder="Décrivez les antécédents médicaux, allergies, maladies chroniques..." 
+                    formControlName="antecedents"
                 ></textarea>
             </div>
 
             <!-- Actions -->
             <div class="col-12 d-flex justify-content-end gap-3 mt-3">
-                <button type="button" class="btn btn-outline-secondary px-4">
+                <button type="button" class="btn btn-outline-secondary px-4" (click)="onReset()">
                     Annuler
                 </button>
-                <button type="submit" class="btn btn-primary px-4">
+                <button type="submit" class="btn btn-primary px-4" [disabled]="patientForm.invalid">
                     Créer le patient
                 </button>
             </div>

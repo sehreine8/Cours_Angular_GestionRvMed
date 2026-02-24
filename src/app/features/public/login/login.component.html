@@ -9,7 +9,7 @@
         <h4 class="text-center fw-semibold mb-4">Se connecter</h4>
 
         <!-- Form -->
-        <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+        <form #formCtrl="ngForm" (ngSubmit)="onLogin(formCtrl)">
 
             <div class="mb-3">
                 <label class="form-label">Login</label>
@@ -18,8 +18,23 @@
                     class="form-control"
                     name="email"
                     placeholder="Email ou nom d'utilisateur"
+                    required
+                    #loginCtrl="ngModel"
                     [(ngModel)]="userLogin.email"
-                >
+                    
+                    [ngClass]="{
+                        'is-invalid': isFieldInvalid('email',formCtrl),
+                        'is-valid': !isFieldInvalid('email', formCtrl)
+                    }"
+                    >
+                    @if(isFieldInvalid('email', formCtrl)){
+                        @if(loginCtrl.errors?.['required']){
+                            <div class="invalid-feedback">
+                                Le login est requis.
+                            </div>
+                        }
+                    }
+                
             </div>
 
             <div class="mb-2">
@@ -28,16 +43,36 @@
                     type="password"
                     class="form-control"
                     name="password"
+                    required
+                    minlength="6"
+                    #passwordCtrl="ngModel"
+                    [class.is-invalid]="isFieldInvalid('password', formCtrl)"
+                     
                     placeholder="Mot de passe"
+                    
                     [(ngModel)]="userLogin.password"
                 >
+                @if(isFieldInvalid('password',formCtrl)){
+                    @if(passwordCtrl.errors?.['required']){
+                        <div class="text-danger smallmt-1">
+                            Le mot de passe est requis.
+                        </div>
+                    }
+                    @if(passwordCtrl.errors?.['minlength']){
+                        <div class="text-danger small mt-1">
+                            Le mot de passe doit comporter au moins 6 caractères.
+                        </div>
+                    }
+                }
             </div>
 
             <div class="text-end mb-4">
                 <a href="#" class="auth-link">Mot de passe oublié ?</a>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-2">
+            <button type="submit" 
+            [disabled]="loginCtrl.invalid"
+             class="btn btn-primary w-100 py-2">
                 Se connecter
             </button>
 
