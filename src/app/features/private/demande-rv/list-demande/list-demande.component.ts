@@ -1,9 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { DemandeListRVModel, StatutDemandeModel,SpecialiteModel, DemandeRVFilterModel, DemandeListReponse } from '../../models/demande.model';
+import { DemandeRVFilterModel, DemandeListReponse } from '../../models/demande.model';
 import { MOCK_DEMANDES } from '../../../../mocks/demande.mock';
 import { DemandeService } from '../services/demande.service';
 import { FormsModule } from '@angular/forms';
+import { DemandeMockService } from '../services/demande.mock.service';
 
 
 @Component({
@@ -11,7 +12,8 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [RouterLink, RouterOutlet, FormsModule],
   templateUrl: './list-demande.component.html',
-  styleUrl: './list-demande.component.css'
+  styleUrl: './list-demande.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ListDemandeComponent implements OnInit, OnDestroy {
     title: string ='Mes demandes de rendez-vous';
@@ -21,7 +23,7 @@ export class ListDemandeComponent implements OnInit, OnDestroy {
       statut:'En attente'
     };
 
-    constructor(private demandeService: DemandeService){
+    constructor(private demandeService: DemandeMockService){
       
     }
   ngOnDestroy(): void {
